@@ -7,6 +7,12 @@ header:
   - { label: "Blog", href: "/blog/", needs_posts: true }
   # - { label: "About", href: "/about/" }   # add when about.md is published
 
+# The symbols at the right end of the header (and at the foot of the phone menu), in this order.
+# "icon" is the name of a file in _includes/icons/, without ".svg". To add one, put its SVG there
+# (drawn with fill="currentColor", so it takes the site's colors) and add a line here.
+social:
+  - { name: "GitHub", icon: github, href: "https://github.com/misrule-org/misrule" }
+
 footer:
   - title: "Explore"
     links:

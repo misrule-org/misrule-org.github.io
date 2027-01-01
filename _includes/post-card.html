@@ -1,0 +1,24 @@
+{%- comment %}
+  A small card for one post: picture, title, blurb and date. The whole card is a link to the post.
+  Pass the post as "post". Optional: heading="h2" sets the tag for the title (h3 if left out);
+  label="Next" puts a small line above the card.
+  Header pictures are 2.8:1; the frame shows the middle third. A post without one gets the mark.
+{% endcomment %}
+{%- assign card = include.post %}
+{%- assign tag = include.heading | default: "h3" %}
+<article class="site-card">
+  {%- if include.label %}
+  <p class="site-card-label">{{ include.label }}</p>
+  {%- endif %}
+  {%- if card.image %}
+  <div class="site-card-figure"><img src="{{ card.image | relative_url }}" alt="{{ card.image_alt | default: '' | escape }}" loading="lazy"></div>
+  {%- else %}
+  <div class="site-card-figure site-card-figure-empty"><img src="{{ '/assets/img/mark.svg' | relative_url }}" alt="" loading="lazy"></div>
+  {%- endif %}
+  <{{ tag }} class="site-card-title"><a href="{{ card.url | relative_url }}">{{ card.title }}</a></{{ tag }}>
+  {%- assign blurb = card.lede | default: card.excerpt | strip_html | normalize_whitespace | truncate: 220 %}
+  {%- if blurb != "" %}
+  <p class="site-card-blurb">{{ blurb }}</p>
+  {%- endif %}
+  <time class="site-post-date" datetime="{{ card.date | date_to_xmlschema }}">{{ card.date | date: "%B %-d, %Y" }}</time>
+</article>

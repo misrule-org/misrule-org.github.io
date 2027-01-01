@@ -3,16 +3,63 @@ layout: default
 title: Blog
 description: "News, notes and work in progress from MISRULE."
 ---
+{%- comment %}
+  The blog: posts in full, newest first, a few to a page (see "paginate" in _config.yml),
+  with a list of every entry beside them.
+{% endcomment %}
 <section class="mr-section">
-  <div class="mr-section-inner">
+  <div class="mr-section-inner site-blog-inner">
     <header class="mr-section-head">
       <h1 class="mr-section-title">Blog</h1>
       <p class="mr-section-intro">{{ page.description }}</p>
     </header>
     <div class="mr-section-body">
-      {%- if site.posts.size > 0 %}
-      {% include post-list.html posts=site.posts %}
-      <p class="site-follow"><a href="{{ '/feed.xml' | relative_url }}">Follow by RSS</a></p>
+      {%- if paginator.posts.size > 0 %}
+      <div class="site-blog">
+        <div class="site-feed">
+          {%- for post in paginator.posts %}
+          <article class="site-feed-post">
+            <header class="site-article-head">
+              <p class="site-article-meta">
+                <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
+                {%- if post.author %}<span> · {{ post.author }}</span>{% endif %}
+              </p>
+              <h2 class="site-article-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+              {%- if post.lede %}
+              <p class="site-article-lede">{{ post.lede }}</p>
+              {%- endif %}
+            </header>
+            {%- if post.image %}
+            <img class="site-article-image" src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: '' | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}>
+            {%- endif %}
+            <div class="prose">
+{{ post.content }}
+            </div>
+          </article>
+          {%- endfor %}
+          {%- if paginator.total_pages > 1 %}
+          <nav class="site-pager" aria-label="Blog pages">
+            {%- if paginator.previous_page %}
+            <a class="mr-btn mr-btn-secondary" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">Newer posts</a>
+            {%- endif %}
+            <span class="site-pager-count">Page {{ paginator.page }} of {{ paginator.total_pages }}</span>
+            {%- if paginator.next_page %}
+            <a class="mr-btn mr-btn-secondary mr-btn-dart" href="{{ paginator.next_page_path | relative_url }}" rel="next">Older posts</a>
+            {%- endif %}
+          </nav>
+          {%- endif %}
+        </div>
+        <aside class="site-entries" aria-labelledby="entries-title">
+          <h2 class="site-entries-title" id="entries-title">Entries</h2>
+          <ol class="site-entries-list">
+            {%- for post in site.posts %}
+            {%- comment %} Dates only, so every line is the same size. The title is there for screen readers and as a tooltip. {% endcomment %}
+            <li><a href="{{ post.url | relative_url }}" title="{{ post.title | escape }}"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span class="site-hidden">: {{ post.title }}</span></a></li>
+            {%- endfor %}
+          </ol>
+          <p class="site-follow"><a href="{{ '/feed.xml' | relative_url }}">Follow by RSS</a></p>
+        </aside>
+      </div>
       {%- else %}
       <p class="site-empty">Nothing here yet.</p>
       {%- endif %}

@@ -54,7 +54,26 @@ layout: default
   </div>
 </section>
 
-<section id="closing" class="mr-section mr-section-sunk">
+{%- if site.posts.size > 0 %}
+<section id="blog" class="mr-section mr-section-sunk">
+  <div class="mr-section-inner">
+    <header class="mr-section-head">
+      <p class="mr-section-eyebrow">{{ home.blog.eyebrow }}</p>
+      <h2 class="mr-section-title">{{ home.blog.title }}</h2>
+    </header>
+    <div class="mr-section-body">
+      <ul class="site-cards">
+        {%- for post in site.posts limit: home.blog.show %}
+        <li>{% include post-card.html post=post %}</li>
+        {%- endfor %}
+      </ul>
+      <p class="site-cards-all"><a class="mr-btn mr-btn-secondary mr-btn-under" href="{{ '/blog/' | relative_url }}">{{ home.blog.all }}</a></p>
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section id="closing" class="mr-section">
   <div class="mr-section-inner">
     <div class="mr-section-body">
       <div class="mr-statement mr-statement-large">

@@ -21,12 +21,16 @@ share_image: /assets/img/share.png
 # Blog
 permalink: /blog/:year/:month/:day/:title/
 excerpt_separator: "<!--more-->"
+# How many posts, shown in full, go on each page of the blog.
+paginate: 3
+paginate_path: "/blog/page:num/"
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
 
 plugins:
   - jekyll-feed
+  - jekyll-paginate
   - jekyll-sitemap
 feed:
   path: /feed.xml

@@ -20,6 +20,23 @@
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
 })();
+
+/* The light/dark switch. Choosing the theme the system already uses goes back to following the system. */
+(function () {
+  var root = document.documentElement;
+  var system = window.matchMedia('(prefers-color-scheme: dark)');
+  document.querySelectorAll('.site-theme-toggle').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var systemTheme = system.matches ? 'dark' : 'light';
+      var now = root.getAttribute('data-theme') || systemTheme;
+      var next = now === 'dark' ? 'light' : 'dark';
+      try {
+        if (next === systemTheme) { root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
+        else { root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
+      } catch (e) { root.setAttribute('data-theme', next); }
+    });
+  });
+})();
 </script>
 </body>
 </html>

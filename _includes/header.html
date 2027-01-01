@@ -12,6 +12,13 @@
     <a href="{{ link.href | relative_url }}" class="mr-btn {% if is_current %}mr-btn-primary{% else %}mr-btn-secondary{% endif %} mr-btn-strip"{% if is_current %} aria-current="page"{% endif %}>{{ link.label }}</a>
     {%- endfor %}
   </nav>
+  {%- assign social = site.data.navigation.social %}
+  <div class="mr-header-action site-social">
+    {%- for item in social %}
+    <a class="site-social-link" href="{{ item.href }}" aria-label="{{ item.name }}" title="{{ item.name }}">{% include icons/{{ item.icon }}.svg %}</a>
+    {%- endfor %}
+    {% include theme-toggle.html %}
+  </div>
   <details class="mr-header-menu">
     <summary class="mr-btn mr-btn-secondary mr-btn-under mr-header-toggle">
       <span class="mr-header-toggle-open">Menu</span>
@@ -23,6 +30,12 @@
       {%- include current.html href=link.href %}
       <a class="mr-header-link" href="{{ link.href | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ link.label }}</a>
       {%- endfor %}
+      <div class="mr-header-panel-action site-social">
+        {%- for item in social %}
+        <a class="site-social-link" href="{{ item.href }}" aria-label="{{ item.name }}" title="{{ item.name }}">{% include icons/{{ item.icon }}.svg %}</a>
+        {%- endfor %}
+        {% include theme-toggle.html %}
+      </div>
     </nav>
   </details>
 </header>

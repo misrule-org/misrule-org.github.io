@@ -14,15 +14,25 @@ from the MISRULE design system and looks the same as the sample home page there.
 | The picture shown when a page is shared | `assets/img/share.png` (1200 by 630) |
 | The about page | `about.md` (not published yet; see below) |
 
-The layouts are in `_layouts/` and the shared pieces (head, header, footer, post list) in `_includes/`.
+The layouts are in `_layouts/` and the shared pieces (head, header, footer, post card) in `_includes/`.
 
 ## Writing a post
 
 1. Copy `_drafts/writing-a-post.md` into `_posts/` and name it with the date and a short title:
    `2027-01-15-first-light.md`.
-2. Set `title` at the top, and optionally `lede` (one or two sentences under the title) and `author`.
+2. Set `title` at the top, and optionally `lede` (one or two sentences under the title), `author`, and
+   `image` with `image_alt` (a header picture in `assets/img/` and its description). Header pictures are
+   2.8:1, ideally 2000 by 714 pixels. The post shows the whole picture and the home page shows its middle
+   third, so frame the subject in the center.
 3. Write in Markdown below the second `---`. The draft shows everything a post can hold.
-4. Commit it. The post appears on the blog page and in the feed at `/feed.xml`.
+4. Commit it. The post appears in full at the top of the blog page and in the feed at `/feed.xml`.
+
+The blog page shows posts in full, newest first, three to a page, with a list of every entry beside them.
+To change how many go on a page, edit `paginate` in `_config.yml`.
+
+The newest posts also appear on the home page as a row of small cards: picture, title, the `lede` (or the
+post's opening) and date. A post without a picture shows the MISRULE mark. How many posts appear, and the
+words of that section, are in `_data/home.yml` under `blog`.
 
 The Blog link in the header and footer, and the "Follow by RSS" link, appear by themselves once there is a
 first post. Until then nothing on the site leads to the empty blog page.
@@ -74,9 +84,13 @@ The templates use the design system's class names (`mr-header`, `mr-hero`, `mr-s
 
 ## How it behaves
 
-- **Light and dark:** the site follows the reader's system setting. To force one, put `data-theme="light"` or
-  `data-theme="dark"` on the `<html>` element in `_layouts/default.html`.
+- **Light and dark:** the site follows the reader's system setting until they use the switch in the header;
+  their choice is then remembered in that browser. To force one for everybody, put `data-theme="light"` or
+  `data-theme="dark"` on the `<html>` element in `_layouts/default.html` and take the switch
+  (`_includes/theme-toggle.html`) out of `_includes/header.html`.
 - **Phones:** the header folds into a menu, and the hero shows its words and button only.
 - **Handwriting:** the handwritten tagline switches to plain type for readers who ask their system for more
   contrast.
-- **Scripts:** one small script closes the phone menu after a link is chosen. Everything works without it.
+- **Scripts:** two small scripts: one closes the phone menu after a link is chosen, one runs the light/dark
+  switch. Everything else works without them; with scripts off the switch is hidden and the site follows the
+  system setting.

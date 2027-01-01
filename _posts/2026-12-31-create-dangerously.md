@@ -2,6 +2,8 @@
 title: "Create Dangerously"
 lede: "First step on the journey of creative rebellion."
 author: "Victoria B. Sagady"
+image: /assets/img/blog/create_dangerously.webp
+image_alt: "Eugene Delacroix - Le 28 Juillet. La Liberte guidant le peuple"
 ---
 
 18 years ago in a dark subterranean office under a theatre in southern California, I was working on a solution for consistent playback of Watchout 2 using Medialon and my own custom interface to allow cue based control of the linear timeline. It sounds incredibly quaint by today's media server standards, but it was one of the first moments where I experienced frustration as an artist with technology "borrowed" for live theatre.

@@ -13,15 +13,23 @@ layout: default
       <p class="site-article-lede">{{ page.lede }}</p>
       {%- endif %}
     </header>
+    {%- if page.image %}
+    <img class="site-article-image" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}">
+    {%- endif %}
     <div class="prose">
 {{ content }}
     </div>
     <nav class="site-article-foot" aria-label="More posts">
-      {%- if page.next %}
-      <a class="site-article-next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>
-      {%- endif %}
-      {%- if page.previous %}
-      <a class="site-article-prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>
+      {%- comment %} Jekyll's "previous" is the post before this one in time, "next" the one after. {% endcomment %}
+      {%- if page.previous or page.next %}
+      <div class="site-article-near">
+        {%- if page.previous %}
+        {% include post-card.html post=page.previous heading="h2" label="Previous" %}
+        {%- endif %}
+        {%- if page.next %}
+        {% include post-card.html post=page.next heading="h2" label="Next" %}
+        {%- endif %}
+      </div>
       {%- endif %}
       <a class="mr-btn mr-btn-secondary mr-btn-under" href="{{ '/blog/' | relative_url }}">All posts</a>
     </nav>

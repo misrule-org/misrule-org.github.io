@@ -7,8 +7,8 @@ hero:
     - "Perform fearlessly."
   lede: "Professional creative tools for live entertainment. Open source, and open to everyone."
   action:
-    label: "See what we believe"
-    href: "#principles"
+    label: "See the project"
+    href: "https://github.com/misrule-org/misrule"
   # Shown beside the words on tablets and desktops; phones show the words only.
   mark_alt: "The MISRULE mark, a folded paper form"
   tagline: "Creative Sovereignty."
@@ -35,5 +35,13 @@ instruments:
   eyebrow: "The instruments"
   title: "Instruments for the imagination."
   intro: "Eight instruments are taking shape. Each will have its own story to tell."
+
+# Shown once the blog has its first post: the newest posts as a row of small cards.
+blog:
+  eyebrow: "From the blog"
+  title: "Notes from the workshop."
+  # How many posts to show, newest first.
+  show: 4
+  all: "All posts"
 
 closing: "What will you make with it?"
