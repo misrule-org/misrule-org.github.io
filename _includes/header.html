@@ -1,0 +1,28 @@
+{%- comment %} The design system's SiteHeader: the mark, the navigation as strips, and a menu for narrow screens. {% endcomment %}
+{%- assign has_posts = false %}{% if site.posts.size > 0 %}{% assign has_posts = true %}{% endif %}
+<header class="mr-header">
+  <a class="mr-header-brand" href="{{ '/' | relative_url }}" aria-label="MISRULE, home">
+    <img class="mr-brand-mark" src="{{ '/assets/img/mark.svg' | relative_url }}" alt="" width="44" height="44">
+    <span class="mr-brand-name">MISRULE</span>
+  </a>
+  <nav class="mr-header-nav" aria-label="Main">
+    {%- for link in site.data.navigation.header %}
+    {%- if link.needs_posts and has_posts == false %}{% continue %}{% endif %}
+    {%- include current.html href=link.href %}
+    <a href="{{ link.href | relative_url }}" class="mr-btn {% if is_current %}mr-btn-primary{% else %}mr-btn-secondary{% endif %} mr-btn-strip"{% if is_current %} aria-current="page"{% endif %}>{{ link.label }}</a>
+    {%- endfor %}
+  </nav>
+  <details class="mr-header-menu">
+    <summary class="mr-btn mr-btn-secondary mr-btn-under mr-header-toggle">
+      <span class="mr-header-toggle-open">Menu</span>
+      <span class="mr-header-toggle-close">Close</span>
+    </summary>
+    <nav class="mr-header-panel" aria-label="Main">
+      {%- for link in site.data.navigation.header %}
+      {%- if link.needs_posts and has_posts == false %}{% continue %}{% endif %}
+      {%- include current.html href=link.href %}
+      <a class="mr-header-link" href="{{ link.href | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ link.label }}</a>
+      {%- endfor %}
+    </nav>
+  </details>
+</header>

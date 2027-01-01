@@ -1,0 +1,6 @@
+{%- comment %} Sets is_current: true when the link leads to the section of the site this page is in. Links into the home page are never "current". {% endcomment %}
+{%- assign is_current = false %}
+{%- unless include.href contains "#" or include.href == "/" %}
+  {%- assign here = page.url | slice: 0, include.href.size %}
+  {%- if here == include.href %}{% assign is_current = true %}{% endif %}
+{%- endunless %}

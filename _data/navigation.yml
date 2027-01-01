@@ -1,0 +1,16 @@
+# The links in the header and the footer.
+# "needs_posts: true" hides a link until the blog has its first post, so nothing leads to an empty page.
+
+header:
+  - { label: "Principles", href: "/#principles" }
+  - { label: "Instruments", href: "/#instruments" }
+  - { label: "Blog", href: "/blog/", needs_posts: true }
+  # - { label: "About", href: "/about/" }   # add when about.md is published
+
+footer:
+  - title: "Explore"
+    links:
+      - { label: "Principles", href: "/#principles" }
+      - { label: "Instruments", href: "/#instruments" }
+      - { label: "Blog", href: "/blog/", needs_posts: true }
+      - { label: "Follow by RSS", href: "/feed.xml", needs_posts: true }

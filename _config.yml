@@ -1,0 +1,44 @@
+# MISRULE website. Jekyll reads this file once when it starts; restart the local server after changing it.
+
+title: MISRULE
+tagline: Creative Sovereignty
+description: "Professional creative tools for live entertainment. Open source, and open to everyone."
+
+# The site's address, with no slash at the end.
+url: "https://misrule.live"
+# Leave empty for a custom domain. For a project site at username.github.io/repo-name, the deploy
+# workflow fills this in for you; set it by hand ("/repo-name") only if you build some other way.
+baseurl: ""
+
+lang: en
+timezone: America/Chicago
+
+# The line at the foot of every page.
+legal: "All MISRULE software will be released under the AGPL-3.0-only open-source license. misrule.live"
+# The picture shown when a page is shared.
+share_image: /assets/img/share.png
+
+# Blog
+permalink: /blog/:year/:month/:day/:title/
+excerpt_separator: "<!--more-->"
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: /feed.xml
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: null
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github

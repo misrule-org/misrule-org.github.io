@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="site-article">
+  <div class="site-article-inner">
+    <header class="site-article-head">
+      <p class="site-article-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+        {%- if page.author %}<span> · {{ page.author }}</span>{% endif %}
+      </p>
+      <h1 class="site-article-title">{{ page.title }}</h1>
+      {%- if page.lede %}
+      <p class="site-article-lede">{{ page.lede }}</p>
+      {%- endif %}
+    </header>
+    <div class="prose">
+{{ content }}
+    </div>
+    <nav class="site-article-foot" aria-label="More posts">
+      {%- if page.next %}
+      <a class="site-article-next" href="{{ page.next.url | relative_url }}"><span>Newer</span>{{ page.next.title }}</a>
+      {%- endif %}
+      {%- if page.previous %}
+      <a class="site-article-prev" href="{{ page.previous.url | relative_url }}"><span>Older</span>{{ page.previous.title }}</a>
+      {%- endif %}
+      <a class="mr-btn mr-btn-secondary mr-btn-under" href="{{ '/blog/' | relative_url }}">All posts</a>
+    </nav>
+  </div>
+</article>

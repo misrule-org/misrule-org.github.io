@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+<a class="site-skip" href="#main">Skip to the content</a>
+{% include header.html %}
+<main id="main" class="site-main">
+{{ content }}
+</main>
+{% include footer.html %}
+<script>
+/* Closes the phone menu when a link in it is chosen or Escape is pressed. The menu itself works without this. */
+(function () {
+  var menu = document.querySelector('.mr-header-menu');
+  if (!menu) return;
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
+  });
+})();
+</script>
+</body>
+</html>

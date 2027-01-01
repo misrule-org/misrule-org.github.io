@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{%- assign home = site.data.home %}
+<section class="mr-hero mr-hero-split">
+  <div class="mr-hero-inner">
+    <div class="mr-hero-copy">
+      <h1 class="mr-hero-title">{% for line in home.hero.title %}{{ line }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</h1>
+      <p class="mr-hero-lede">{{ home.hero.lede }}</p>
+      <div class="mr-hero-actions">
+        <a href="{{ home.hero.action.href }}" class="mr-btn mr-btn-secondary mr-btn-dart mr-btn-lg">{{ home.hero.action.label }}</a>
+      </div>
+    </div>
+    <div class="mr-hero-aside">
+      <img src="{{ '/assets/img/misrule-mark.png' | relative_url }}" alt="{{ home.hero.mark_alt }}" width="380" height="380">
+      <span class="scrawl mr-note mr-note-brand" style="--mr-note-tilt: -3deg;">{{ home.hero.tagline }}</span>
+    </div>
+  </div>
+</section>
+
+<section id="principles" class="mr-section mr-section-sunk">
+  <div class="mr-section-inner">
+    <header class="mr-section-head">
+      <p class="mr-section-eyebrow">{{ home.principles.eyebrow }}</p>
+      <h2 class="mr-section-title">{{ home.principles.title }}</h2>
+      <p class="mr-section-intro">{{ home.principles.intro }}</p>
+    </header>
+    <div class="mr-section-body mr-section-grid" style="--mr-cols: 2;">
+      {%- for item in home.principles.items %}
+      <section class="mr-sheet">
+        <p class="mr-sheet-eyebrow">{{ item.name }}</p>
+        <h3 class="mr-sheet-title">{{ item.headline }}</h3>
+        <div class="mr-sheet-body"><p>{{ item.text }}</p></div>
+      </section>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="instruments" class="mr-section">
+  <div class="mr-section-inner">
+    <header class="mr-section-head">
+      <p class="mr-section-eyebrow">{{ home.instruments.eyebrow }}</p>
+      <h2 class="mr-section-title">{{ home.instruments.title }}</h2>
+      <p class="mr-section-intro">{{ home.instruments.intro }}</p>
+    </header>
+    <div class="mr-section-body">
+      <div class="site-tags">
+        {%- for item in site.data.instruments %}
+        <span class="mr-tag mr-tag-{{ item.id }}">{{ item.name }}</span>
+        {%- endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="closing" class="mr-section mr-section-sunk">
+  <div class="mr-section-inner">
+    <div class="mr-section-body">
+      <div class="mr-statement mr-statement-large">
+        <p class="mr-statement-text">{{ home.closing }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{{ content }}

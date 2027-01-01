@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="site-article">
+  <div class="site-article-inner">
+    <header class="site-article-head">
+      <h1 class="site-article-title">{{ page.title }}</h1>
+      {%- if page.lede %}
+      <p class="site-article-lede">{{ page.lede }}</p>
+      {%- endif %}
+    </header>
+    <div class="prose">
+{{ content }}
+    </div>
+  </div>
+</article>

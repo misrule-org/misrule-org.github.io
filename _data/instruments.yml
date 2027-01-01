@@ -1,0 +1,9 @@
+# The instruments, in family order. "id" picks the color (see the design system's Products page).
+- { id: fable, name: FABLE }
+- { id: loom, name: LOOM }
+- { id: lantern, name: LANTERN }
+- { id: chorus, name: CHORUS }
+- { id: margin, name: MARGIN }
+- { id: telltale, name: TELLTALE }
+- { id: dream, name: DREAM }
+- { id: kiln, name: KILN }

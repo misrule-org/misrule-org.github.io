@@ -1,0 +1,39 @@
+# Every word on the home page. Edit here; the layout in _layouts/home.html does not need to change.
+
+hero:
+  # One sentence to a line.
+  title:
+    - "Create dangerously."
+    - "Perform fearlessly."
+  lede: "Professional creative tools for live entertainment. Open source, and open to everyone."
+  action:
+    label: "See what we believe"
+    href: "#principles"
+  # Shown beside the words on tablets and desktops; phones show the words only.
+  mark_alt: "The MISRULE mark, a folded paper form"
+  tagline: "Creative Sovereignty."
+
+principles:
+  eyebrow: "What we believe"
+  title: "Small beginnings. Extraordinary possibilities."
+  intro: "A sheet of paper can become a crown, an animal, a landscape, a machine or an entire imagined world. The scale of your resources may differ. Your creative freedom should not."
+  items:
+    - name: "Creative freedom"
+      headline: "You lead. The tools follow."
+      text: "Designed by artists, for artists, with no single way to express your creativity. From the smallest setup at home to grand operas and concerts, MISRULE lets creativity rule."
+    - name: "Access"
+      headline: "Art is for everyone."
+      text: "Art, and the tools to create it, belong to everyone, no matter what barriers may exist. Built from the ground up for accessibility, MISRULE belongs to the people."
+    - name: "Openness"
+      headline: "No hidden costs. No ego. Nothing proprietary."
+      text: "The right to modify, break and remake your tools belongs to every creative. We believe in open source, open APIs, modding, extensibility and sharing ideas with the community."
+    - name: "Dependability"
+      headline: "Your art deserves to be seen the way you intended."
+      text: "Reliability is a cornerstone of MISRULE. We make tools you can trust your art to, performance after performance."
+
+instruments:
+  eyebrow: "The instruments"
+  title: "Instruments for the imagination."
+  intro: "Eight instruments are taking shape. Each will have its own story to tell."
+
+closing: "What will you make with it?"

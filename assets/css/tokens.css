@@ -1,0 +1,308 @@
+/* From the MISRULE design system (tokens.css). Do not edit here: change the design system, then copy it again.
+   Two changes are made for the site: font paths, and the block at the end that follows the system theme. */
+/* MISRULE — generated from tokens.json */
+:root, [data-theme="light"] {
+  --Brand: #f97228; /* Primary Color for the brand. The fox's orange: the mark, primary actions, the one highlighted thing in a view. A fill, never a text color on `paper` (2.7:1); text on it is `on-brand`. */
+  --brand-lit: #f98c43; /* The lit facet of the folded mark. Pair with `Brand` to shade a fold in illustrations, emblems and the cover; decoration only, never text or a control state. */
+  --brand-ink: #ad3e10; /* Brand as text: links, eyebrows, brand statements and orange icons on `paper`, `paper-raised`, `paper-sunk` and `brand-tint`. Burnt orange on Paper, lifted on Blackout. */
+  --brand-tint: #fbdfcb; /* Soft orange wash behind `brand-ink` or `ink` text: selected rows, callouts, highlights. */
+  --brand-umber: #763c1c; /* The brown of the hand lettering on the mark. Hand-drawn lettering and annotations on a `Brand` fill, 24px and larger only (3:1); smaller text on `Brand` is `on-brand`. */
+  --on-brand: #272425; /* Text and icons on a `Brand` fill and on the lighter product fills (`product-loom`, `product-lantern`, `product-margin`, `product-telltale`), in both themes. Never white: white on `Brand` is 2.8:1. */
+  --on-deep: #fcf9f6; /* Text and icons on the deep product fills (`product-fable`, `product-chorus`, `product-dream`, `product-kiln`), in both themes. At least 4.5:1 on each. */
+  --paper: #fcf9f6; /* Page ground. A warm paper white on Paper; a warm near-black on Blackout, the dark theme. */
+  --paper-raised: #ffffff; /* Sheets lifted off the ground: cards, panels, menus, dialogs, inputs. */
+  --paper-sunk: #f6eee8; /* Wells pressed into the ground: table stripes, code blocks, inset tracks, disabled fields. */
+  --ink: #272425; /* Primary text and icons on `paper`, `paper-raised`, `paper-sunk` and `brand-tint`. Charcoal on Paper, paper-cream on Blackout. Also the solid ring of `focus-ring`. */
+  --ink-muted: #635d5a; /* Graphite. Secondary text, captions, metadata and placeholder text on `paper`, `paper-raised` and `paper-sunk`. */
+  --fold: #e3d8cf; /* A crease: decorative hairlines, table rules, dividers. Never the only edge of a control. */
+  --fold-strong: #8a807a; /* Edges that carry meaning: input and control outlines, icons that are not text. At least 3:1 on `paper`, `paper-raised` and `paper-sunk`. */
+  --shade: #27242540; /* The color of a cast shadow under folded and cut paper shapes such as `Button`, where a box shadow cannot follow the outline. Never a fill and never a text color. */
+  --product-fable: #ae5033; /* FABLE, the show server. Terracotta clay. A deep fill: emblem, product tag and header band with `on-deep` text; always beside the product's name. */
+  --product-loom: #7895c6; /* LOOM, the editor and programming console. Slate blue. Emblem, tag and band fill with `on-brand` text; always beside the name. */
+  --product-lantern: #f0cc5c; /* LANTERN, video rendering and projection. Golden. Emblem, tag and band fill with `on-brand` text; always beside the name. */
+  --product-chorus: #8259ad; /* CHORUS, audio playback and spatial sound. Purple. A deep fill: emblem, tag and band with `on-deep` text; always beside the name. */
+  --product-margin: #db8a9f; /* MARGIN, collaborative notes. Dusty rose. Emblem, tag and band fill with `on-brand` text; always beside the name. */
+  --product-telltale: #8ebd7e; /* TELLTALE, system monitoring. Green. Emblem, tag and band fill with `on-brand` text; always beside the name. A product color, not a status color. */
+  --product-dream: #217a75; /* DREAM, visualization and preview. Deep turquoise. A deep fill: emblem, tag and band with `on-deep` text; always beside the name. */
+  --product-kiln: #443c38; /* KILN, transcoding and media preparation. Soot. A deep fill: emblem, tag and band with `on-deep` text; always beside the name. Lifted on Blackout so it stays visible on the dark ground; the only product color that changes with the theme. */
+  --shadow-sheet: 0 1px 2px #2724251f, 2px 3px 8px #27242514; /* A sheet resting on the ground: cards and panels on `paper`. */
+  --shadow-cast: 2px 4px 8px #2724251a, 12px 20px 40px -8px #27242538; /* A sheet held above the ground: menus, popovers, dialogs, anything floating. */
+  --focus-ring: 0 0 0 2px #fcf9f6, 0 0 0 4px #272425; /* Keyboard focus: a 2px gap in `paper`, then 2px of solid `ink` (a box-shadow, so it follows the radius). The gap keeps the ring off the control's own fill, `Brand` included. */
+}
+[data-theme="dark"] {
+  --Brand: #f97228;
+  --brand-lit: #f98c43;
+  --brand-ink: #ff9a5f;
+  --brand-tint: #40200f;
+  --brand-umber: #763c1c;
+  --on-brand: #272425;
+  --on-deep: #fcf9f6;
+  --paper: #171514;
+  --paper-raised: #221f1e;
+  --paper-sunk: #0e0d0c;
+  --ink: #f6eee8;
+  --ink-muted: #b5aca6;
+  --fold: #38322f;
+  --fold-strong: #80766f;
+  --shade: #000000cc;
+  --product-fable: #ae5033;
+  --product-loom: #7895c6;
+  --product-lantern: #f0cc5c;
+  --product-chorus: #8259ad;
+  --product-margin: #db8a9f;
+  --product-telltale: #8ebd7e;
+  --product-dream: #217a75;
+  --product-kiln: #5f554f;
+  --shadow-sheet: 0 1px 3px #000000b3;
+  --shadow-cast: 8px 16px 40px -4px #000000cc;
+  --focus-ring: 0 0 0 2px #171514, 0 0 0 4px #f6eee8;
+}
+:root {
+  --space-1: 4px; /* Icon to label; the gap inside a tag. */
+  --space-2: 8px; /* Inside controls; between a field and its helper text. */
+  --space-3: 12px; /* Between related rows and list items. */
+  --space-4: 16px; /* Card and panel padding; the default gap. */
+  --space-6: 24px; /* Between groups inside a section. */
+  --space-8: 32px; /* Between sections; page margins on small screens. */
+  --space-12: 48px; /* Between major regions of a page. */
+  --space-16: 64px; /* Page margins on large screens; the room around a brand statement. */
+  --radius-sm: 2px; /* Controls: buttons, inputs, tags, checkboxes. Also the softened tips of the mark. */
+  --radius-md: 6px; /* Sheets: cards, panels, menus, dialogs. */
+  --radius-full: 9999px; /* Round things only: avatars and dots. */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, Arial, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-hand: "Lemon Tuesday", "Segoe Print", "Bradley Hand", cursive;
+  --text-display: 500 72px/68px var(--font-serif); /* Covers, posters and launch pages. One per view. */
+  --text-headline: 500 40px/44px var(--font-serif); /* Page and chapter titles in editorial material. */
+  --text-statement: italic 400 26px/34px var(--font-serif); /* Brand statements and pull lines, italic, in `brand-ink`. Give each one room; never stack two. */
+  --text-story: 400 19px/30px var(--font-serif); /* Long-form reading: essays, case studies, the prose of documentation. 60 to 75 characters a line. */
+  --text-title: 700 24px/30px var(--font-sans); /* Section titles on a page. */
+  --text-heading: 700 18px/24px var(--font-sans); /* Headings inside a section or a document. */
+  --text-body: 400 16px/24px var(--font-sans); /* Web copy and documentation text. The default. */
+  --text-label: 600 14px/20px var(--font-sans); /* Buttons, field labels, navigation, table headers. */
+  --text-caption: 500 12px/16px var(--font-sans); /* Metadata and helper text, in `ink-muted`. The smallest size in the system. */
+  --text-eyebrow: 700 12px/16px var(--font-sans); /* Running heads and section eyebrows: uppercase, wide-set, in `brand-ink`. */
+  --text-code: 400 14px/22px var(--font-mono); /* Code, commands, addresses, file paths, log lines. */
+  --text-readout: 500 28px/32px var(--font-mono); /* Large technical figures on a page: version numbers, specifications, counts. */
+  --text-note: 400 24px/34px var(--font-hand); /* Margin notes, annotations and asides laid over a layout. Decoration only: never anything important, never the only carrier of information, never a control label. */
+  --text-scrawl: 400 44px/52px var(--font-hand); /* One handwritten moment of rebellion in a piece: campaign lines, stickers, merchandise. Never anything a reader has to be able to read. */
+}
+.display {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 68px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.headline {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.statement {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+  font-style: italic;
+}
+.story {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 30px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 30px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.heading {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.readout {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  line-height: 32px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.note {
+  font-family: var(--font-hand);
+  font-size: 24px;
+  line-height: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.scrawl {
+  font-family: var(--font-hand);
+  font-size: 44px;
+  line-height: 52px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-opsz-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+1FA-1FB, U+22A-22D, U+2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-30A, U+323, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-ext-opsz-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader-latin-ext-opsz-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20, U+A0, U+100-130, U+134-148, U+14A-151, U+154-17E, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1CC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+259, U+2B9-2BA, U+2BC, U+2C7, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E80-1E85, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9, U+2113;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next-latin-ext-wght-italic.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020, U+20B9, U+2113;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/atkinson-hyperlegible-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20-7E, U+A0-AC, U+AE-B4, U+B6-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+2215;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("../fonts/atkinson-hyperlegible-mono-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+20, U+A0, U+100-107, U+10A-113, U+116-11B, U+11E-123, U+126-127, U+12A-12B, U+12E-130, U+132-133, U+136-137, U+139-13E, U+141-148, U+150-151, U+154-155, U+158-15B, U+15E-165, U+16A-16B, U+16E-17E, U+192, U+218-21B, U+237, U+2C7, U+2C9, U+2DD, U+300-301, U+303-304, U+308, U+1E80-1E85, U+1E9E, U+1EF2-1EF3, U+2020;
+}
+@font-face {
+  font-family: "Lemon Tuesday";
+  src: url("../fonts/Lemon_Tuesday.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Added for the website: follow the reader's system setting unless a theme is set on <html>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --Brand: #f97228;
+    --brand-lit: #f98c43;
+    --brand-ink: #ff9a5f;
+    --brand-tint: #40200f;
+    --brand-umber: #763c1c;
+    --on-brand: #272425;
+    --on-deep: #fcf9f6;
+    --paper: #171514;
+    --paper-raised: #221f1e;
+    --paper-sunk: #0e0d0c;
+    --ink: #f6eee8;
+    --ink-muted: #b5aca6;
+    --fold: #38322f;
+    --fold-strong: #80766f;
+    --shade: #000000cc;
+    --product-fable: #ae5033;
+    --product-loom: #7895c6;
+    --product-lantern: #f0cc5c;
+    --product-chorus: #8259ad;
+    --product-margin: #db8a9f;
+    --product-telltale: #8ebd7e;
+    --product-dream: #217a75;
+    --product-kiln: #5f554f;
+    --shadow-sheet: 0 1px 3px #000000b3;
+    --shadow-cast: 8px 16px 40px -4px #000000cc;
+    --focus-ring: 0 0 0 2px #171514, 0 0 0 4px #f6eee8;
+  }
+}
