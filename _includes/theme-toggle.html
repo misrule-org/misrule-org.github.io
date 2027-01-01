@@ -2,8 +2,9 @@
   The light/dark switch. It shows a moon in the light theme and a sun in the dark one.
   The site is light unless the reader chooses dark here.
   It needs the script in _layouts/default.html, so it stays hidden when scripts are off.
+  The label never changes: screen readers read it with the state in aria-pressed, which the script keeps up to date.
 {% endcomment %}
-<button type="button" class="site-social-link site-theme-toggle" aria-label="Switch between light and dark" title="Switch between light and dark">
+<button type="button" class="site-social-link site-theme-toggle" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
   <svg class="site-theme-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.4 14.6A8.5 8.5 0 0 1 9.4 3.6a.75.75 0 0 0-.95-.95A10 10 0 1 0 21.35 15.55a.75.75 0 0 0-.95-.95Z"/></svg>
   <svg class="site-theme-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
 </button>

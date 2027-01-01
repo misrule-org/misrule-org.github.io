@@ -11,11 +11,15 @@
 </main>
 {% include footer.html %}
 <script>
-/* Closes the phone menu when a link in it is chosen or Escape is pressed. The menu itself works without this. */
+/* Closes the phone menu when a link in it is chosen, Escape is pressed or the keyboard moves on past it, so the open
+   menu never covers what has focus. The menu itself works without this. */
 (function () {
   var menu = document.querySelector('.mr-header-menu');
   if (!menu) return;
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
+  menu.addEventListener('focusout', function (e) {
+    if (e.relatedTarget && !menu.contains(e.relatedTarget)) menu.open = false;
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
   });
@@ -24,10 +28,18 @@
 /* The light/dark switch. The site is light unless the reader chooses dark; that choice is remembered in this browser. */
 (function () {
   var root = document.documentElement;
-  document.querySelectorAll('.site-theme-toggle').forEach(function (button) {
+  var buttons = document.querySelectorAll('.site-theme-toggle');
+  /* Tells screen readers whether dark mode is on. There are two buttons: one in the header, one in the phone menu. */
+  function report() {
+    var dark = root.getAttribute('data-theme') === 'dark';
+    buttons.forEach(function (button) { button.setAttribute('aria-pressed', dark); });
+  }
+  report();
+  buttons.forEach(function (button) {
     button.addEventListener('click', function () {
       var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
+      report();
       try {
         if (next === 'dark') localStorage.setItem('theme', 'dark');
         else localStorage.removeItem('theme');

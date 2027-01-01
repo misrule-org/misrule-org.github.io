@@ -68,19 +68,25 @@ passes that path to Jekyll, and every link in the templates goes through `relati
 
 After the first `bundle install`, commit the `Gemfile.lock` it writes, so every build uses the same versions.
 
-## What comes from the design system
+## The styles
 
-| File | From | Rule |
-| --- | --- | --- |
-| `assets/css/tokens.css` | the design system's `tokens.css` | Do not edit here. Two additions are marked in the file: font paths, and a block that follows the reader's light or dark setting. |
-| `assets/css/misrule.css` | the design system's `components/bundle.css` | Do not edit here. Copy it again when the design system changes. |
-| `assets/fonts/` | the design system's `fonts/` | See `assets/fonts/NOTICE.md` for licenses. |
-| `assets/img/mark.svg`, `misrule-mark.png` | the Logos group | `mark.svg` is the flat color vector; `misrule-mark.png` is the full rendering at 760px. |
-| `assets/css/site.css` | written for this site | The article layout for posts and pages, the blog list and a few page basics. These are not in the design system yet. |
+| File | What it holds |
+| --- | --- |
+| `assets/css/tokens.css` | Every color, space, text style and width, plus the fonts. Start here: change a value once and it changes everywhere. |
+| `assets/css/misrule.css` | The components: buttons, tags, sheets, header, hero, sections, footer (`mr-` classes). |
+| `assets/css/site.css` | Page furniture, the article layout for posts and pages, and the blog list (`site-` classes and `.prose`). |
+| `assets/fonts/` | See `assets/fonts/NOTICE.md` for licenses. |
+| `assets/img/mark.svg`, `misrule-mark.png` | `mark.svg` is the flat color vector; `misrule-mark.png` is the full rendering at 760px. |
 
-The templates use the design system's class names (`mr-header`, `mr-hero`, `mr-section`, `mr-sheet`, `mr-tag`,
-`mr-statement`, `mr-footer`, `mr-btn`) with the same markup its components produce, so a change to
-`misrule.css` carries straight through.
+Some habits that keep the site readable for everyone:
+
+- **Text:** use a text style, such as `font: var(--text-label);`, and put it first in the rule.
+- **Sizes:** use `rem`, not `px`, so they follow the font size a reader has set in their browser. Divide pixels
+  by 16. Borders, shadows and corners stay in `px`.
+- **Anything with words in it:** use `min-height`, not `height`, so it can grow.
+- **Breakpoints:** they are in `rem` too, and listed in `tokens.css`.
+
+To test, set the browser's default font size to 32 and check the pages at 320, 900 and 1280 pixels wide.
 
 ## How it behaves
 
