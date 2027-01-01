@@ -2,7 +2,7 @@
    Page furniture, the article layout for posts and pages, and the blog list.
    Everything here is built from the design system's tokens. */
 
-html { color-scheme: light dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 24px; }
@@ -22,10 +22,6 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .js .site-theme-toggle { display: grid; }
 .site-theme-toggle .site-theme-sun, [data-theme="dark"] .site-theme-toggle .site-theme-moon { display: none; }
 [data-theme="dark"] .site-theme-toggle .site-theme-sun { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) .site-theme-toggle .site-theme-moon { display: none; }
-  :root:not([data-theme]) .site-theme-toggle .site-theme-sun { display: block; }
-}
 .site-social-link:focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
 
 /* The row of instrument names on the home page. */

@@ -8,7 +8,7 @@
 {%- assign summary = page.description | default: page.lede | default: site.description | strip_html | strip_newlines | truncate: 200 %}
 <title>{{ full_title | escape }}</title>
 <meta name="description" content="{{ summary | escape }}">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
 <meta property="og:site_name" content="{{ site.title | escape }}">
 <meta property="og:title" content="{{ full_title | escape }}">
@@ -24,13 +24,12 @@
 <link rel="preload" href="{{ '/assets/fonts/newsreader-latin-opsz-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <script>
-/* Before the page is drawn: apply the theme the reader chose last time, if any. Otherwise the site follows their system. */
+/* Before the page is drawn: the site is light, whatever the system says, unless the reader chose dark here before. */
 (function () {
   var root = document.documentElement;
   root.classList.add('js');
   try {
-    var theme = localStorage.getItem('theme');
-    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    if (localStorage.getItem('theme') === 'dark') root.setAttribute('data-theme', 'dark');
   } catch (e) {}
 })();
 </script>

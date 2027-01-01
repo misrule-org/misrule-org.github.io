@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}" data-theme="light">
 <head>
 {% include head.html %}
 </head>
@@ -21,19 +21,17 @@
   });
 })();
 
-/* The light/dark switch. Choosing the theme the system already uses goes back to following the system. */
+/* The light/dark switch. The site is light unless the reader chooses dark; that choice is remembered in this browser. */
 (function () {
   var root = document.documentElement;
-  var system = window.matchMedia('(prefers-color-scheme: dark)');
   document.querySelectorAll('.site-theme-toggle').forEach(function (button) {
     button.addEventListener('click', function () {
-      var systemTheme = system.matches ? 'dark' : 'light';
-      var now = root.getAttribute('data-theme') || systemTheme;
-      var next = now === 'dark' ? 'light' : 'dark';
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
       try {
-        if (next === systemTheme) { root.removeAttribute('data-theme'); localStorage.removeItem('theme'); }
-        else { root.setAttribute('data-theme', next); localStorage.setItem('theme', next); }
-      } catch (e) { root.setAttribute('data-theme', next); }
+        if (next === 'dark') localStorage.setItem('theme', 'dark');
+        else localStorage.removeItem('theme');
+      } catch (e) {}
     });
   });
 })();

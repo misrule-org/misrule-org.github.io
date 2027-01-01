@@ -84,13 +84,11 @@ The templates use the design system's class names (`mr-header`, `mr-hero`, `mr-s
 
 ## How it behaves
 
-- **Light and dark:** the site follows the reader's system setting until they use the switch in the header;
-  their choice is then remembered in that browser. To force one for everybody, put `data-theme="light"` or
-  `data-theme="dark"` on the `<html>` element in `_layouts/default.html` and take the switch
-  (`_includes/theme-toggle.html`) out of `_includes/header.html`.
+- **Light and dark:** the site is light for everybody, whatever their system setting, because that is the
+  palette it was designed in. A reader can choose dark with the switch in the header; the choice is remembered
+  in that browser.
 - **Phones:** the header folds into a menu, and the hero shows its words and button only.
 - **Handwriting:** the handwritten tagline switches to plain type for readers who ask their system for more
   contrast.
 - **Scripts:** two small scripts: one closes the phone menu after a link is chosen, one runs the light/dark
-  switch. Everything else works without them; with scripts off the switch is hidden and the site follows the
-  system setting.
+  switch. Everything else works without them; with scripts off the switch is hidden and the site stays light.
