@@ -7,7 +7,7 @@ hero:
     - "Perform fearlessly."
   lede: "Professional creative tools for live entertainment. Open source, and open to everyone."
   action:
-    label: "See the project"
+    label: "MISRULE on GitHub"
     href: "https://github.com/misrule-org/misrule"
   # Shown beside the words on tablets and desktops; phones show the words only.
   mark_alt: "The MISRULE mark, a folded paper form"

@@ -123,6 +123,12 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .site-card .site-post-date { margin-top: var(--space-3); }
 .site-cards-all { margin: var(--space-12) 0 0; }
 
+/* An insturment name inside running text: the tag without its fold. */
+.mr-tag-inline {
+    display: inline-block; height: auto; margin: 0; padding: 0.04em 0.38em; font-size: 0.80em; line-height: 1.30; vertical-align: 0.1em
+}
+.mr-tag-inline::after { content: none }
+
 @media (max-width: 480px) {
   .site-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
   .site-card-title { margin-top: var(--space-3); font-size: 18px; line-height: 24px; }
