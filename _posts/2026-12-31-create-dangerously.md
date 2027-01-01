@@ -31,15 +31,15 @@ The software should:
 
 The result would be an ecosystem of products that can be added and removed as desired to suit the show or event.
 
-| Program | Purpose |
-| --- | --- |
-| FABLE | Central show server that acts as a source of truth and coordinates the rest of the ecosystem. |
-| LOOM | The interface used to program and run shows on FABLE. |
-| DREAM | Pre-visualization and preview of the 3D stage environment. |
-| LANTERN | A render node that produces the visual output routed to displays, projectors, LED walls, or streams. |
-| CHORUS | Audio rendering and output. |
-| KILN | Transcoding and versioning server for media optimization, import, and tracking. |
-| MARGIN | Note-taking integrated with FABLE and LOOM. Share notes with directors, stage managers, the design team, and your programmers, all with metadata for cues, times, and details. |
+| Program | Purpose                                                                                                                                                                        |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| FABLE   | Central show server that acts as a source of truth and coordinates the rest of the ecosystem.                                                                                  |
+| LOOM    | The interface used to program and run shows on FABLE.                                                                                                                          |
+| DREAM   | Pre-visualization and preview of the 3D stage environment.                                                                                                                     |
+| LANTERN | A render node that produces the visual output routed to displays, projectors, LED walls, or streams.                                                                           |
+| CHORUS  | Audio rendering and output.                                                                                                                                                    |
+| KILN    | Transcoding and versioning server for media optimization, import, and tracking.                                                                                                |
+| MARGIN  | Note-taking integrated with FABLE and LOOM. Share notes with directors, stage managers, the design team, and your programmers, all with metadata for cues, times, and details. |
 
 ## First Steps
 
@@ -49,4 +49,8 @@ The result would be an ecosystem of products that can be added and removed as de
 - Experiment with LOOM UI options and get them into the hands of artists early for their feedback.
 - Build in the open, and seek expert feedback from end users with disabilities or other barriers to access.
 
-[Learn More & Get Involved](https://www.github.com/misrule-org/misrule){: .mr-btn  .mr-btn-dart}
+[Learn More & Get Involved](https://www.github.com/misrule-org/misrule){: .mr-btn .mr-btn-dart}
+
+---
+
+_This post was written by the author with minor spelling, grammar and editing assistance from Claude Sonnet 5.6_
